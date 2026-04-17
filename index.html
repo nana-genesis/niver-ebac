@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Aniversário do Ano ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 255, 255, 0.8); }
+        }
+
+        /* Container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            margin: 20px 0;
+            animation: fadeInUp 0.8s ease-out;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.8rem;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .hero .date {
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .birthday-emoji {
+            font-size: 4rem;
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+
+        /* Contador */
+        .countdown-container {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            backdrop-filter: blur(5px);
+            animation: glow 2s infinite;
+        }
+
+        .countdown-title {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 25px;
+            border-radius: 15px;
+            min-width: 120px;
+            text-align: center;
+            animation: float 3s infinite;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.1) rotate(5deg);
+            animation: pulse 1s infinite;
+        }
+
+        .countdown-item:nth-child(2) { animation-delay: 0.2s; }
+        .countdown-item:nth-child(3) { animation-delay: 0.4s; }
+        .countdown-item:nth-child(4) { animation-delay: 0.6s; }
+
+        .countdown-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-bottom: 5px;
+        }
+
+        .countdown-label {
+            font-size: 1.1rem;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Seção de Informações */
+        .info-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            animation: fadeInUp 0.8s ease-out;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            animation: pulse 1s;
+        }
+
+        .info-card:nth-child(1) { animation-delay: 0.1s; }
+        .info-card:nth-child(2) { animation-delay: 0.2s; }
+        .info-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .info-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            animation: spin 10s linear infinite;
+        }
+
+        .info-card h3 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Botão CTA */
+        .cta-button {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #333;
+            border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+            animation: pulse 2s infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            animation: bounce 1s infinite;
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.5);
+        }
+
+        /* Mapa Fake */
+        .map-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .fake-map {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            height: 200px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fake-map::before {
+            content: "🗺️";
+            font-size: 4rem;
+            position: absolute;
+            animation: float 3s infinite;
+        }
+
+        /* Confetti Container */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #FFD700;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 30px;
+            margin-top: auto;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .hero .date {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-number {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+            
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-button {
+                font-size: 1.2rem;
+                padding: 15px 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countdown {
+                gap: 10px;
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="birthday-emoji">🎂🎉🎈</div>
+            <h1>Meu Aniversário!</h1>
+            <div class="subtitle">25 Anos de Pura Alegria</div>
+            <div class="date">15 de Dezembro de 2026</div>
+        </div>
+
+        <!-- Contador Regressivo -->
+        <div class="countdown-container">
+            <div class="countdown-title">⏰ Contagem Regressiva ⏰</div>
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="dias">00</div>
+                    <div class="countdown-label">Dias</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="horas">00</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutos">00</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="segundos">00</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações do Evento -->
+        <div class="info-section">
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <h3>Local da Festa</h3>
+                <p>Salão Crystal Palace<br>
+                Av. Paulista, 1000 - Bela Vista<br>
+                São Paulo - SP</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">⏰</div>
+                <h3>Horário</h3>
+                <p>15 de Dezembro de 2026<br>
+                A partir das 20:00<br>
+                Até o sol raiar! 🌅</p>
+            </div>
+            
+            <div class="info-card">
+                <div class="info-icon">🎁</div>
+                <h3>Lista de Desejos</h3>
+                <p>Sua presença é o melhor presente!<br>
+                Mas se quiser mimar... 💝<br>
+                Voucher da Amazon 🛍️</p>
+            </div>
+        </div>
+
+        <!-- Mapa Fake -->
+        <div class="map-container">
+            <h3 style="margin-bottom: 20px; color: #667eea;">🗺️ Como Chegar</h3>
+            <div class="fake-map">
+                <span style="z-index: 1;">📍 Próximo ao Metrô Trianon-Masp</span>
+            </div>
+            <p style="margin-top: 20px; color: #666;">
+                Estacionamento próprio no local • Valet disponível • Acesso para cadeirantes
+            </p>
+        </div>
+
+        <!-- Botão CTA -->
+        <div style="text-align: center;">
+            <button class="cta-button" onclick="confirmarPresenca()">
+                🎉 Confirmar Presença 🎉
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p style="margin-bottom: 10px;">✨ Conto com sua presença para tornar esse dia inesquecível! ✨</p>
+            <p>📞 Dúvidas? (11) 99999-9999 | 📧 aniversario@email.com</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuração da data do aniversário
+        const dataAniversario = new Date('2026-12-15T20:00:00').getTime();
+        
+        // Função do contador regressivo
+        function atualizarContador() {
+            const agora = new Date().getTime();
+            const diferenca = dataAniversario - agora;
+            
+            if (diferenca > 0) {
+                const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+                
+                document.getElementById('dias').textContent = String(dias).padStart(2, '0');
+                document.getElementById('horas').textContent = String(horas).padStart(2, '0');
+                document.getElementById('minutos').textContent = String(minutos).padStart(2, '0');
+                document.getElementById('segundos').textContent = String(segundos).padStart(2, '0');
+            } else {
+                // Se a data já passou
+                document.getElementById('dias').textContent = '00';
+                document.getElementById('horas').textContent = '00';
+                document.getElementById('minutos').textContent = '00';
+                document.getElementById('segundos').textContent = '00';
+                
+                // Mensagem de aniversário
+                document.querySelector('.countdown-title').textContent = '🎂 É HOJE! FELIZ ANIVERSÁRIO! 🎂';
+            }
+        }
+        
+        // Função de confirmação de presença
+        function confirmarPresenca() {
+            // Efeito de confete
+            criarConfetes();
+            
+            // Alerta personalizado
+            setTimeout(() => {
+                alert('🎊 PRESENÇA CONFIRMADA! 🎊\n\nMal posso esperar para comemorar com você!\n\n📅 15/12/2026 às 20:00\n📍 Salão Crystal Palace - Av. Paulista, 1000');
+            }, 500);
+        }
+        
+        // Função para criar efeito de confetes
+        function criarConfetes() {
+            const cores = ['#FFD700', '#FF6B6B', '#4ECDC4', '#95E1D3', '#F38181', '#AA96DA'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confete = document.createElement('div');
+                    confete.className = 'confetti';
+                    confete.style.left = Math.random() * 100 + '%';
+                    confete.style.animationDelay = Math.random() * 2 + 's';
+                    confete.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+                    confete.style.position = 'fixed';
+                    confete.style.top = '-10px';
+                    confete.style.zIndex = '9999';
+                    
+                    document.body.appendChild(confete);
+                    
+                    // Remove o confete após a animação
+                    setTimeout(() => {
+                        confete.remove();
+                    }, 3000);
+                }, i * 50);
+            }
+        }
+        
+        // Iniciar o contador imediatamente
+        atualizarContador();
+        
+        // Atualizar o contador a cada segundo
+        setInterval(atualizarContador, 1000);
+        
+        // Adicionar efeito de digitação no título (opcional)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar se a data já passou
+            const agora = new Date().getTime();
+            if (agora >= dataAniversario) {
+                document.querySelector('.countdown-title').textContent = '🎂 É HOJE! FELIZ ANIVERSÁRIO! 🎂';
+            }
+            
+            // Efeito de carregamento
+            console.log('🎉 Página carregada! Aguardamos você no grande dia! 🎉');
+        });
+        
+        // Adicionar efeito de parallax suave no scroll
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+        
+        // Animação dos números do contador
+        function animarNumeros() {
+            const numeros = document.querySelectorAll('.countdown-number');
+            numeros.forEach(num => {
+                num.style.animation = 'pulse 0.5s ease';
+                setTimeout(() => {
+                    num.style.animation = '';
+                }, 500);
+            });
+        }
+        
+        // Chamar animação a cada atualização do contador
+        setInterval(animarNumeros, 1000);
+        
+        // Adicionar estilos para os confetes dinamicamente
+        const style = document.createElement('style');
+        style.textContent = `
+            .confetti {
+                width: 12px;
+                height: 12px;
+                position: fixed;
+                animation: confetti-fall 3s ease-in forwards;
+                pointer-events: none;
+                z-index: 9999;
+                border-radius: 50%;
+            }
+            
+            @keyframes confetti-fall {
+                0% {
+                    transform: translateY(-10px) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(720deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
